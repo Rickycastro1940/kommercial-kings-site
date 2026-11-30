@@ -241,7 +241,7 @@ contactForm.addEventListener("submit", event => {
 document.querySelector("#whatsapp-submit").addEventListener("click", () => {
   if (!contactForm.reportValidity()) return;
   const { body } = buildInquiryText();
-  window.open(`https://wa.me/19549313923?text=${encodeURIComponent("Hi Kommercial Kings!\n\n" + body)}`, "_blank", "noopener,noreferrer");
+  window.open(`https://wa.me/19549313745?text=${encodeURIComponent("Hi Kommercial Kings!\n\n" + body)}`, "_blank", "noopener,noreferrer");
 });
 
 document.querySelector("#copy-inquiry").addEventListener("click", async () => {
