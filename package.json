@@ -1,0 +1,10 @@
+{
+  "name": "kommercial-kings-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kommercial Kings Ad Agency, LLC — Official Website",
+  "scripts": {
+    "dev": "npx serve .",
+    "deploy": "npx vercel --prod"
+  }
+}
