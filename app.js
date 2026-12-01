@@ -259,3 +259,45 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
 }
+
+// GetResponse Weekly Deals Signup
+const dealsForm = document.querySelector("#deals-form");
+const dealsStatus = document.querySelector("#deals-status");
+const dealsSubmit = document.querySelector("#deals-submit");
+
+if (dealsForm && dealsStatus && dealsSubmit) {
+  dealsForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const formData = new FormData(dealsForm);
+    const email = formData.get("email")?.toString().trim() || "";
+    const name = formData.get("name")?.toString().trim() || "";
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      dealsStatus.textContent = "Please enter a valid email address.";
+      dealsStatus.className = "deals-status is-error";
+      return;
+    }
+
+    dealsSubmit.disabled = true;
+    dealsStatus.textContent = "Adding you to the VIP list...";
+    dealsStatus.className = "deals-status";
+
+    try {
+      const response = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Signup failed.");
+      dealsStatus.textContent = data.message || "You're in! Watch your inbox for our weekly deals.";
+      dealsStatus.className = "deals-status is-success";
+      dealsForm.reset();
+    } catch (err) {
+      dealsStatus.textContent = err.message || "Couldn't sign up right now. Please try again.";
+      dealsStatus.className = "deals-status is-error";
+    } finally {
+      dealsSubmit.disabled = false;
+    }
+  });
+}
