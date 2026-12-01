@@ -24,8 +24,7 @@ export default async function handler(req: any, res: any) {
 
     const payload: Record<string, unknown> = {
       email,
-      campaign: { campaignId: listToken },
-      dayOfCycle: 0
+      campaign: { campaignId: listToken.trim() }
     };
     if (name) payload.name = name;
 
@@ -33,7 +32,7 @@ export default async function handler(req: any, res: any) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-Auth-Token": `api-key ${apiKey}`
+        "X-Auth-Token": `api-key ${apiKey.trim()}`
       },
       body: JSON.stringify(payload)
     });
@@ -54,8 +53,9 @@ export default async function handler(req: any, res: any) {
       });
     }
 
+    console.error("GetResponse error:", JSON.stringify(errorData));
     return res.status(grResponse.status).json({
-      error: errorData?.message || "Couldn't complete signup right now. Please try again."
+      error: errorData?.context?.[0]?.message || errorData?.message || "Couldn't complete signup right now. Please try again."
     });
   } catch {
     return res.status(500).json({ error: "Unexpected error. Please try again in a moment." });
